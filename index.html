@@ -136,6 +136,15 @@
       <li><strong>Billing &amp; Transaction Metadata:</strong> Store purchase records maintained by Google Play, Apple App Store, and RevenueCat are subject to statutory commercial and tax retention laws.</li>
     </ul>
 
+    <div class="highlight-box" id="account-deletion">
+      <p style="margin-bottom: 8px; color: #FDE68A;"><strong>How to Delete Your MicroRead Account or Data (Limit Breaker Studios):</strong></p>
+      <ul style="margin-bottom: 8px;">
+        <li><strong>In-App Instant Account Deletion:</strong> Open <strong>MicroRead</strong> &rarr; go to the <strong>Profile</strong> tab &rarr; tap <strong>Settings</strong> (gear icon) &rarr; scroll to <strong>Account</strong> &rarr; tap <strong>Delete Account</strong> and confirm.</li>
+        <li><strong>Email Request (Full or Partial Data Deletion):</strong> Send a request from your registered email address to <a href="mailto:support.microread@gmail.com">support.microread@gmail.com</a> specifying whether you want full account deletion or deletion of specific data (such as reading history, saved notes, or analytics identifiers) without deleting your account.</li>
+      </ul>
+      <p style="margin: 0; color: #CBD5E1;"><strong>What is deleted vs. kept:</strong> Your Supabase Auth account, email address, display name, custom library, reading progress, saved quotes, and daily streak records are deleted immediately upon confirmation. Only the one-way HMAC-SHA256 email hash is retained for up to <strong>24 months</strong> (Art. 6(1)(f) GDPR) if a free trial was claimed, alongside store purchase records required for tax/billing compliance.</p>
+    </div>
+
     <h2>4. Data Encryption &amp; Security</h2>
     <p>All communication between the Application, Supabase, Cloudflare Workers, and external APIs is encrypted in transit using <strong>HTTPS / TLS</strong>. Trial-prevention email hashes are protected with a server-side secret key stored in a restricted database schema isolated from public API access.</p>
 
