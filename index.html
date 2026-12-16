@@ -85,60 +85,89 @@
     }
     a { color: var(--primary); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>📚 MicroRead</h1>
-    <div class="subtitle">Privacy Policy • Last Updated: August 2026 • Published by <strong>Limit breaker studios</strong></div>
+    <div class="subtitle">Privacy Policy &bull; Last Updated: December 2026 &bull; Controller: <strong>[YOUR FULL LEGAL NAME]</strong> (trading as <strong>Limit Breaker Studios</strong>)</div>
 
     <div class="highlight-box">
       <p style="margin: 0; color: #FDE68A;">
-        <strong>Summary:</strong> MicroRead is an AI-powered book breakdown and audio learning application. We respect your privacy, encrypt your data in transit, and do not sell your personal information to third parties.
+        <strong>Summary:</strong> MicroRead is an AI-powered book summary and audio learning application. We respect your privacy, encrypt your data in transit, do not sell your personal information to third parties, and only process data necessary to deliver, secure, and improve the service.
       </p>
     </div>
 
-    <h2>1. Overview & Information We Collect</h2>
-    <p>When you use <strong>MicroRead</strong> ("the Application"), we collect certain information to provide and improve our reading and listening services:</p>
+    <h2>1. Information We Collect &amp; Legal Basis</h2>
+    <p>When you use <strong>MicroRead</strong> ("the Application"), we process the following categories of personal and technical data:</p>
     <ul>
-      <li><strong>Account Information:</strong> If you register or log in (via Supabase Auth), we collect your email address and an encrypted authentication identifier to synchronize your reading progress, custom library, and daily streaks across devices.</li>
-      <li><strong>Usage & Reading Progress:</strong> Chapters read, daily reading streaks, streak freeze history, and book breakdown preferences (e.g., target minutes per day, preferred language).</li>
-      <li><strong>Device & Diagnostics Data:</strong> Anonymous technical device data, operating system version, and crash logs to maintain app stability and performance.</li>
+      <li><strong>Account Information (Art. 6(1)(b) GDPR — Contract):</strong> If you create an account or sign in (via Supabase Auth), we collect your email address, display name (optional), and authentication identifier to synchronize your library, saved quotes, reading progress, and daily streaks across devices. Guest users can read locally without providing an email address.</li>
+      <li><strong>Usage &amp; Reading Preferences (Art. 6(1)(b) GDPR):</strong> Chapters completed, daily reading streaks, Streak Freeze balances, target daily chapters, selected app language, and AI generation preferences (chapter length and focus lens).</li>
+      <li><strong>Product Analytics &amp; Session Identifiers (Art. 6(1)(f) GDPR — Legitimate Interest):</strong> MicroRead generates a pseudonymous app-level <strong>install/session identifier</strong> linked to usage events (such as chapter completions, welcome/onboarding actions, paywall views, and feature usage). When you are signed in, these events are also linked to your Supabase User ID. We also receive basic platform/OS metadata and error diagnostics to fix bugs and improve app stability.</li>
+      <li><strong>One-Time Trial Prevention Hash (Art. 6(1)(f) GDPR — Legitimate Interest):</strong> To ensure each email address receives the 3-day free Premium signup trial only once and to prevent repeated sign-up/deletion abuse, we compute and store a <strong>one-way secret-keyed cryptographic hash (HMAC-SHA256)</strong> of your normalized email address (retained independently of your active profile).</li>
     </ul>
 
-    <h2>2. Third-Party Services & SDKs</h2>
-    <p>MicroRead integrates trusted industry-standard third-party services to deliver AI generation, audio streaming, monetization, and authentication:</p>
+    <h2>2. Third-Party Processors &amp; International Data Transfers</h2>
+    <p>MicroRead relies on specialized third-party infrastructure, AI, advertising, and billing providers:</p>
     <ul>
-      <li><strong>Supabase:</strong> Cloud database, authentication, and secure data storage (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>).</li>
-      <li><strong>Google Mobile Ads (AdMob):</strong> Used to serve banner and rewarded video ads to free-tier users. AdMob may collect device identifiers and approximate location (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
-      <li><strong>Google Cloud & Gemini AI:</strong> Powers real-time published book grounding, executive summary synthesis, and Studio Neural Text-to-Speech audio generation. Prompts are processed securely and not used to train public models without consent.</li>
-      <li><strong>RevenueCat:</strong> In-app purchase and subscription receipt validation for Google Play Billing and Apple StoreKit (<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>).</li>
+      <li><strong>Supabase (PostgreSQL, Auth &amp; Edge Infrastructure):</strong> Stores user accounts, reading progress, community poll votes, trial-claim HMAC hashes, and analytics events (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a>).</li>
+      <li><strong>Cloudflare (Workers &amp; R2 Storage):</strong> Acts as our API gateway for rate-limiting, authentication verification, AI summary routing, and audio caching. Cloudflare R2 caches shared TTS MP3 audio segments (containing no personal user data) and hashed weekly rate-limit counters (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>).</li>
+      <li><strong>Google Cloud &amp; Gemini AI (with Google Books / OpenLibrary Grounding):</strong> Powers published book verification, book summary generation, and Studio Text-to-Speech synthesis. Requests contain only the requested book title, chapter text, and language configuration (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
+      <li><strong>Google Mobile Ads (AdMob):</strong> Serves optional rewarded video ads (to unlock additional daily chapters or streak freezes where enabled) and interstitial ads for free-tier users. AdMob may process your device Advertising ID, IP address, approximate location, and ad interaction data in accordance with Google's policy and applicable consent prompts (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Advertising Policy</a>).</li>
+      <li><strong>RevenueCat:</strong> Validates in-app purchases and subscription entitlements through Google Play Billing and Apple StoreKit (<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>).</li>
+    </ul>
+    <p><strong>International Transfers:</strong> Several of our service providers &mdash; including <strong>Google (AdMob, Gemini AI, Google Cloud), Cloudflare, and RevenueCat</strong> &mdash; are headquartered in or operate servers in the <strong>United States</strong> and other jurisdictions outside the European Economic Area (EEA). Where personal data is transferred outside the EEA, transfers are protected by adequacy decisions (such as the EU&ndash;U.S. Data Privacy Framework where certified) and/or European Commission Standard Contractual Clauses (SCCs).</p>
+
+    <h2>3. Data Retention &amp; Post-Deletion Hash Storage</h2>
+    <p>We retain personal data only as long as necessary for the purpose collected:</p>
+    <ul>
+      <li><strong>Active Account &amp; Reading Data:</strong> Retained for as long as your account remains active. When you delete your account inside the app or via email request, your profile, email address, saved notes, library, and reading history are permanently removed from active tables (rolling database backups expire according to Supabase backup cycles).</li>
+      <li><strong>Post-Deletion Trial-Prevention Hash:</strong> If you claimed a free signup trial or Premium access and later delete your account, we retain only the <strong>one-way HMAC-SHA256 hash</strong> of your email address (not your plaintext email) solely to prevent repeat 3-day free trial claims, based on our legitimate interest in fair service access (Art. 6(1)(f) GDPR). This hash is automatically purged <strong>24 months</strong> after the trial claim date.</li>
+      <li><strong>Product Analytics Events:</strong> Pseudonymous install/session event logs are retained for up to <strong>24 months</strong> for feature analysis and stability monitoring.</li>
+      <li><strong>Billing &amp; Transaction Metadata:</strong> Store purchase records maintained by Google Play, Apple App Store, and RevenueCat are subject to statutory commercial and tax retention laws.</li>
     </ul>
 
-    <h2>3. Data Encryption & Security</h2>
-    <p>All data transmitted between the Application, our backend servers (Supabase), and external APIs is strictly encrypted in transit using industry-standard <strong>HTTPS / TLS 1.3</strong> protocols.</p>
+    <h2>4. Data Encryption &amp; Security</h2>
+    <p>All communication between the Application, Supabase, Cloudflare Workers, and external APIs is encrypted in transit using <strong>HTTPS / TLS</strong>. Trial-prevention email hashes are protected with a server-side secret key stored in a restricted database schema isolated from public API access.</p>
 
-    <h2>4. In-App Subscriptions & Ad-Free Experience</h2>
-    <p>MicroRead offers optional premium in-app subscriptions. Premium subscribers enjoy an entirely <strong>100% ad-free experience</strong> with unlimited AI book generation and neural audio narration. Payment details are handled securely by Google Play or Apple App Store and are never stored on our servers.</p>
+    <h2>5. In-App Subscriptions &amp; Ad-Free Experience</h2>
+    <p>MicroRead offers optional monthly, yearly, and lifetime Premium plans. Premium subscribers receive an ad-free experience, higher weekly AI summary limits, and full access to Studio audio voices. Payment credentials are processed exclusively by Google Play or Apple App Store and are never seen or stored by MicroRead.</p>
 
-    <h2>5. User Rights & Data Deletion</h2>
-    <p>In accordance with GDPR, CCPA, and Google Play Data Safety standards, you retain complete ownership over your data:</p>
+    <h2>6. Your Rights Under GDPR &amp; Other Privacy Laws</h2>
+    <p>Depending on your location (including under the EU/German GDPR and CCPA), you have the following rights regarding your personal data:</p>
     <ul>
-      <li><strong>Account & Data Deletion:</strong> You may request complete deletion of your account and all associated reading history, library entries, and streaks at any time directly through the app or by emailing our support team.</li>
-      <li><strong>Opt-Out of Personalized Ads:</strong> You can manage your advertising ID preferences directly within your Android/iOS system settings.</li>
+      <li><strong>Right of Access (Art. 15 GDPR):</strong> Request confirmation of whether we process your data and obtain a copy.</li>
+      <li><strong>Right to Rectification (Art. 16 GDPR):</strong> Request correction of inaccurate or incomplete personal data.</li>
+      <li><strong>Right to Erasure (Art. 17 GDPR):</strong> Delete your account directly in Settings inside the app or request deletion by email.</li>
+      <li><strong>Right to Restriction of Processing (Art. 18 GDPR):</strong> Request that we restrict processing under applicable legal conditions.</li>
+      <li><strong>Right to Data Portability (Art. 20 GDPR):</strong> Receive data you provided to us in a structured, commonly used, machine-readable format.</li>
+      <li><strong>Right to Object (Art. 21 GDPR):</strong> Object at any time, on grounds relating to your particular situation, to processing based on legitimate interests (Art. 6(1)(f) GDPR), including analytics or post-deletion trial-prevention hashing.</li>
+      <li><strong>Right to Withdraw Consent (Art. 7(3) GDPR):</strong> Manage or withdraw personalized ad consent via device Advertising ID settings or regional consent dialogs.</li>
+      <li><strong>Right to Lodge a Complaint (Art. 77 GDPR):</strong> File a complaint with a competent supervisory data protection authority (for example, in Bavaria, Germany: <em>Bayerisches Landesamt f&uuml;r Datenschutzaufsicht (BayLDA)</em>, or your local EU supervisory authority).</li>
     </ul>
 
-    <h2>6. Children's Privacy</h2>
-    <p>MicroRead is designed for general audiences aged 13 and older. We do not knowingly collect personal identifiable information from children under 13.</p>
+    <h2>7. Children's &amp; Minimum Age Notice</h2>
+    <p>In the <strong>European Economic Area (including Germany)</strong>, MicroRead is intended for individuals aged <strong>16 and older</strong> (the standard age of digital consent under Art. 8 GDPR, unless lower national thresholds apply), and aged <strong>13 and older</strong> in jurisdictions outside the EEA where permitted by local law. We do not knowingly collect personal data from children below the applicable minimum age. If you believe a child under the applicable age has provided personal data, please contact us so we can delete it promptly.</p>
 
-    <h2>7. Changes to This Privacy Policy</h2>
-    <p>We may update our Privacy Policy periodically to reflect new features or regulatory requirements. Any updates will be posted directly to this URL with a revised "Last Updated" date.</p>
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy periodically to reflect new features or legal requirements. Updates will be posted on this page with an updated "Last Updated" date.</p>
 
     <div class="contact-box">
-      <h2>8. Contact Us</h2>
-      <p>If you have any questions, feedback, or requests regarding this Privacy Policy or your personal data, please contact <strong>Limit breaker studios</strong> at:</p>
-      <p>📧 Email: <a href="mailto:support.microread@gmail.com">support.microread@gmail.com</a></p>
-      <p>🏢 Studio: <strong>Limit breaker studios</strong></p>
+      <h2>9. Data Controller &amp; Contact (Impressum Notice)</h2>
+      <p>Responsible controller under GDPR and German law (&sect; 5 DDG):</p>
+      <p><strong>[YOUR FULL LEGAL NAME]</strong> &mdash; <strong>Limit Breaker Studios</strong></p>
+      <p>[STREET AND HOUSE NUMBER]</p>
+      <p>[POSTAL CODE &amp; CITY, e.g. 91052 Erlangen], Germany</p>
+      <p>📧 Privacy &amp; Support Email: <a href="mailto:support.microread@gmail.com">support.microread@gmail.com</a></p>
     </div>
   </div>
 </body>
